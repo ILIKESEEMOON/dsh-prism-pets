@@ -1,0 +1,83 @@
+{
+  "name": "@local/dsh-prism-pets",
+  "version": "0.2.8",
+  "private": true,
+  "type": "module",
+  "description": "Prism pixel pets for the DeepSeek Harness composer.",
+  "icon": "./icon.png",
+  "license": "GPL-3.0-only",
+  "author": "ILIKESEEMOON",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ILIKESEEMOON/dsh-prism-pets.git"
+  },
+  "homepage": "https://github.com/ILIKESEEMOON/dsh-prism-pets#readme",
+  "bugs": {
+    "url": "https://github.com/ILIKESEEMOON/dsh-prism-pets/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "client.css",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.png",
+    "src",
+    "tests",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "build.mjs",
+    "tsconfig.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-locale"
+      ],
+      "external": [
+        "react",
+        "@deepseek-ai/dsh-client-ui-primitives"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2-rc.5 <0.4.0 || >=0.3.0-rc.5 <0.4.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-client-store": "0.3.0-rc.5",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.1.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "typescript": "^5.8.0"
+  }
+}

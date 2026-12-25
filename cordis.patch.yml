@@ -1,0 +1,4 @@
+- insert:
+    - id: prism-pets
+      name: '@local/dsh-prism-pets'
+      config: {}

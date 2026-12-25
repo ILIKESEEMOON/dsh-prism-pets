@@ -1,0 +1,80 @@
+/*
+ * DSH Prism Pets derivative modification — 2026-12-25
+ * Modified by ILIKESEEMOON; original work Copyright (C) 2026 RMvdesi.
+ * Adapted Prism mascot presentation for DeepSeek Harness composer stages.
+ * Source: https://github.com/RMvdesi/obsidian-prism
+ * Licensed under GPL-3.0-only. See NOTICE and THIRD_PARTY_NOTICES.md.
+ */
+.dsh-prism-pets__stage .ag-v2-mascot-actor {
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 96px;
+  height: 84px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 220ms ease-out;
+  outline: 0;
+}
+
+.dsh-prism-pets__stage .ag-v2-mascot-actor::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 44px;
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(50% 50% at 50% 50%, var(--dsh-prism-pet-shadow, #0000006b), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dsh-prism-pets__stage .ag-v2-mascot-actor:focus-visible {
+  outline: 2px solid var(--dsw-alias-focus, #2563eb);
+  outline-offset: 2px;
+}
+
+.dsh-prism-pets__stage .ag-v2-mascot-canvas {
+  position: relative;
+  z-index: 1;
+  width: 96px;
+  height: 84px;
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.dsh-prism-pets__stage .ag-v2-mini-pile {
+  position: absolute;
+  left: 12px;
+  bottom: 1px;
+  height: 32px;
+  display: none;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.dsh-prism-pets__stage .ag-v2-mini-crab-canvas {
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 40px;
+  height: 32px;
+  image-rendering: pixelated;
+  pointer-events: none;
+  transition: transform 100ms linear;
+}
+
+.dsh-prism-pets__stage :is(.ag-v2-mascot-actor, .ag-v2-mini-crab-canvas):is(:active, [data-direct="1"]) {
+  transition: none !important;
+  will-change: transform;
+}
+
+.dsh-prism-pets__stage :is(.ag-v2-mascot-actor, .ag-v2-mini-crab-canvas)[data-dragging="1"] {
+  cursor: grabbing !important;
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tgz
+*.log
+.release-work/
+.superpowers/
+.DS_Store
+Thumbs.db
