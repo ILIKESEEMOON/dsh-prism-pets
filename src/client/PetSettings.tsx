@@ -1,6 +1,6 @@
-import { useId } from 'react'
-import { SettingsForm, Switch } from '@deepseek-ai/dsh-client-ui-primitives'
-import { MASCOT_OPTIONS, mascotIdsFromSpec, mascotSpecFromIds } from '../config.ts'
+import { useId, useState } from 'react'
+import { Switch } from '@deepseek-ai/dsh-client-ui-primitives'
+import { MASCOT_OPTIONS, mascotIdsFromSpec, mascotSpecFromIds, type PrismPetsConfig } from '../config.ts'
 import type { PetSettingsInjected } from './settings-form.ts'
 import { MascotPreview } from './MascotPreview.tsx'
 
@@ -15,27 +15,27 @@ export interface PetSettingsProps extends PetSettingsInjected {
 export function PetSettings(props: PetSettingsProps) {
   const { t } = props
   const id = useId()
+  const [saveFailed, setSaveFailed] = useState(false)
   const state = props.usePetForm((value: any) => value)
   if (props.view === 'summary') return t('settings.enabled.title')
-  const disabled = !state.writable || state.saving
+  if (state.available === false) return <p className="dsh-prism-pets-settings__status" role="status">{t('settings.unavailable')}</p>
+  const disabled = !state.writable
   const selected = mascotIdsFromSpec(state.mascot.text)
+  const commit = (field: keyof PrismPetsConfig, text: string) => {
+    setSaveFailed(false)
+    void props.commit(field, text).then(saved => {
+      if (!saved) setSaveFailed(true)
+    }, () => {
+      setSaveFailed(true)
+    })
+  }
   const toggleMascot = (optionId: (typeof MASCOT_OPTIONS)[number]['id']) => {
     const checked = selected.includes(optionId)
     const next = checked ? selected.filter(value => value !== optionId) : [...selected, optionId]
-    props.edit('mascot', mascotSpecFromIds(next))
+    commit('mascot', mascotSpecFromIds(next))
   }
-  return <SettingsForm
-    labels={{
-      unavailable: t('settings.unavailable'),
-      readOnly: t('settings.readOnly'),
-      saveFailed: t('settings.saveFailed'),
-      save: t('settings.save'),
-      saving: t('settings.saving'),
-    }}
-    state={state}
-    onSave={props.save}
-    onDiscard={props.discard}
-  >
+  return <div>
+    {!state.writable ? <p className="dsh-prism-pets-settings__status" role="status">{t('settings.readOnly')}</p> : null}
     <div className="dsh-prism-pets-settings">
       <section className="dsh-prism-pets-settings__row dsh-prism-pets-settings__group">
         <div className="dsh-prism-pets-settings__text">
@@ -43,7 +43,7 @@ export function PetSettings(props: PetSettingsProps) {
           <p className="dsh-prism-pets-settings__description">{t('settings.enabled.description')}</p>
         </div>
         <Switch checked={state.enabled.text === 'true'} disabled={disabled} label={t('settings.enabled.title')}
-          onChange={(next: boolean) => { props.edit('enabled', next ? 'true' : 'false') }} />
+          onChange={(next: boolean) => { commit('enabled', next ? 'true' : 'false') }} />
       </section>
       <section className="dsh-prism-pets-settings__roster dsh-prism-pets-settings__group" aria-labelledby={`${id}-mascot`}>
         <div className="dsh-prism-pets-settings__rosterHeader">
@@ -97,7 +97,7 @@ export function PetSettings(props: PetSettingsProps) {
         </div>
         <div className="dsh-prism-pets-settings__rangeWrap">
           <input id={`${id}-scale`} className="dsh-prism-pets-settings__range" type="range" min="0.75" max="1.25" step="0.05"
-            value={state.scale.text} disabled={disabled} onChange={event => { props.edit('scale', event.currentTarget.value) }} />
+            value={state.scale.text} disabled={disabled} onChange={event => { commit('scale', event.currentTarget.value) }} />
           <output htmlFor={`${id}-scale`}>{Math.round(Number(state.scale.text) * 100)}%</output>
         </div>
       </section>
@@ -107,7 +107,7 @@ export function PetSettings(props: PetSettingsProps) {
           <p className="dsh-prism-pets-settings__description">{t('settings.habitat.description')}</p>
         </div>
         <Switch checked={state.habitat.text === 'true'} disabled={disabled} label={t('settings.habitat.title')}
-          onChange={(next: boolean) => { props.edit('habitat', next ? 'true' : 'false') }} />
+          onChange={(next: boolean) => { commit('habitat', next ? 'true' : 'false') }} />
       </section>
       <section className="dsh-prism-pets-settings__row dsh-prism-pets-settings__group">
         <div className="dsh-prism-pets-settings__text">
@@ -115,8 +115,9 @@ export function PetSettings(props: PetSettingsProps) {
           <p className="dsh-prism-pets-settings__description">{t('settings.reducedMotion.description')}</p>
         </div>
         <Switch checked={state.reducedMotion.text === 'true'} disabled={disabled} label={t('settings.reducedMotion.title')}
-          onChange={(next: boolean) => { props.edit('reducedMotion', next ? 'true' : 'false') }} />
+          onChange={(next: boolean) => { commit('reducedMotion', next ? 'true' : 'false') }} />
       </section>
     </div>
-  </SettingsForm>
+    {saveFailed ? <p className="dsh-prism-pets-settings__status dsh-prism-pets-settings__status--failed" role="status">{t('settings.saveFailed')}</p> : null}
+  </div>
 }

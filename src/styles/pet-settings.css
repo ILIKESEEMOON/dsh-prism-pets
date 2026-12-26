@@ -245,35 +245,16 @@
 .dsh-prism-pets-settings__range:disabled { accent-color: var(--prism-pet-neutral); }
 .dsh-prism-pets-settings [role="switch"][aria-checked="true"]:not(:disabled) { background: var(--prism-pet-accent); }
 .dsh-prism-pets-settings [role="switch"]:disabled { background: var(--prism-pet-neutral); }
-.dsh-prism-pets-settings ~ div > button {
-  --prism-pet-save-surface: #b44c2c;
-  --prism-pet-save-surface-hover: #983b20;
-  --prism-pet-save-surface-active: #7d2e18;
-  --prism-pet-save-ink: #ffffff;
-  --prism-pet-save-border: #4a1d10;
-  --prism-pet-save-disabled-surface: #dedbd5;
-  --prism-pet-save-disabled-ink: #5b5550;
-  --prism-pet-save-disabled-border: #77716b;
-  border: 1px solid var(--prism-pet-save-disabled-border);
-  border-radius: var(--dsw-radius-md, 6px);
-  appearance: none;
-  box-shadow: none;
-  transition: background-color 140ms ease, border-color 140ms ease;
+.dsh-prism-pets-settings__status {
+  margin: 0 0 12px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
 }
-.dsh-prism-pets-settings ~ div > button:not(:disabled) {
-  background: var(--prism-pet-save-surface);
-  color: var(--prism-pet-save-ink);
-  border: 1px solid var(--prism-pet-save-border);
+.dsh-prism-pets-settings__status--failed {
+  margin: 12px 0 0;
+  color: var(--dsw-alias-text-danger, #b42318);
 }
-.dsh-prism-pets-settings ~ div > button:disabled {
-  background: var(--prism-pet-save-disabled-surface);
-  color: var(--prism-pet-save-disabled-ink);
-  border: 1px solid var(--prism-pet-save-disabled-border);
-  opacity: 1;
-}
-.dsh-prism-pets-settings ~ div > button:not(:disabled):hover { background: var(--prism-pet-save-surface-hover); border-color: var(--prism-pet-save-border); }
-.dsh-prism-pets-settings ~ div > button:not(:disabled):active { background: var(--prism-pet-save-surface-active); border-color: var(--prism-pet-save-border); }
-.dsh-prism-pets-settings ~ div > button:focus-visible { border-color: var(--prism-pet-save-border); outline: 2px solid var(--prism-pet-accent); outline-offset: 2px; }
 .dsh-prism-pets-settings__rangeWrap output {
   min-width: 38px;
   padding: 2px 8px;
@@ -311,6 +292,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dsh-prism-pets-settings__mascot,
-  .dsh-prism-pets-settings__minis,
-  .dsh-prism-pets-settings ~ div > button { transition: none; }
+  .dsh-prism-pets-settings__minis { transition: none; }
 }

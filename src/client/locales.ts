@@ -31,15 +31,13 @@ export const zh = {
   'settings.reducedMotion.description': '保留交互，降低自动动画与移动频率。',
   'settings.unavailable': '桌宠设置不可用。',
   'settings.readOnly': '此部署以只读方式保存设置。',
-  'settings.saveFailed': '此部署未接受这些值，已保留以便修改。',
-  'settings.save': '保存',
-  'settings.saving': '保存中…',
+  'settings.saveFailed': '设置未保存，请重试。',
 } as const
 
 export type PrismPetsLocaleKey = keyof typeof zh
 
 export const en: Record<PrismPetsLocaleKey, string> = {
-  'settings.enabled.title': 'Composer pets',
+  'settings.enabled.title': 'Composer Pets',
   'settings.enabled.description': 'Show Prism pixel pets inside the current session composer.',
   'settings.mascot.title': 'Pet roster',
   'settings.mascot.description': 'Select cards to add or remove pets. Keep at least one on stage.',
@@ -69,7 +67,5 @@ export const en: Record<PrismPetsLocaleKey, string> = {
   'settings.reducedMotion.description': 'Keep interactions while reducing automatic movement.',
   'settings.unavailable': 'Pet settings are unavailable.',
   'settings.readOnly': 'This deployment saves settings read-only.',
-  'settings.saveFailed': 'The deployment rejected these values; your edits remain available.',
-  'settings.save': 'Save',
-  'settings.saving': 'Saving…',
+  'settings.saveFailed': 'Settings were not saved. Try again.',
 }

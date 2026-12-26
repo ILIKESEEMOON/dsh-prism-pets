@@ -1,7 +1,7 @@
 import {
   SettingsFormModel,
+  type SettingsFieldSpec,
   type SettingsFieldState,
-  type SettingsFormActions,
   type SettingsFormScope,
   type SettingsFormShell,
 } from '@deepseek-ai/dsh-client-ui-primitives'
@@ -16,16 +16,18 @@ export interface PetFormState extends SettingsFormShell {
   reducedMotion: SettingsFieldState
 }
 
-export interface PetSettingsInjected extends SettingsFormActions {
+export interface PetSettingsInjected {
   hooks: { petForm: SnapshotStore<PetFormState> }
+  commit: (field: keyof PrismPetsConfig, text: string) => Promise<boolean>
 }
 
 export class PetSettingsForm {
   private readonly form: SettingsFormModel<PrismPetsConfig>
   private readonly state: SnapshotStore<PetFormState>
+  private readonly specs: SettingsFieldSpec[]
 
-  constructor(scope: SettingsFormScope<PrismPetsConfig>) {
-    this.form = new SettingsFormModel(scope, [
+  constructor(private readonly scope: SettingsFormScope<PrismPetsConfig>) {
+    this.specs = [
       {
         field: 'enabled',
         format: value => value === true ? 'true' : 'false',
@@ -56,7 +58,8 @@ export class PetSettingsForm {
         format: value => value === true ? 'true' : 'false',
         parse: text => text === 'true' ? { kind: 'set', value: true } : text === 'false' ? { kind: 'set', value: false } : undefined,
       },
-    ])
+    ]
+    this.form = new SettingsFormModel(scope, this.specs)
     this.state = this.form.bind(() => ({
       ...this.form.shell(),
       enabled: this.form.field('enabled'),
@@ -67,8 +70,19 @@ export class PetSettingsForm {
     }))
   }
 
+  commit = async (field: keyof PrismPetsConfig, text: string): Promise<boolean> => {
+    const write = this.specs.find(spec => spec.field === field)?.parse(text)
+    const snapshot = this.scope.getSnapshot()
+    if (!write || snapshot.status !== 'ready' || !snapshot.writable) return false
+    return this.scope.mutate([
+      write.kind === 'set'
+        ? { op: 'set', path: [field], value: write.value }
+        : { op: 'unset', path: [field] },
+    ], snapshot.revision)
+  }
+
   inject(): PetSettingsInjected {
-    return { hooks: { petForm: this.state }, ...this.form.actions() }
+    return { hooks: { petForm: this.state }, commit: this.commit }
   }
 
   dispose(): void {

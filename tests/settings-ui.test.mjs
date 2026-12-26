@@ -39,18 +39,22 @@ test('roster cards add and remove four pets independently and preserve mini crab
   }
   const root = createRoot(dom.window.document.querySelector('#root'))
   const edits = []
+  const commits = []
   let mascot = 'r:c1'
   const state = () => ({
-    writable: true, saving: false,
+    available: true, writable: true, saving: false,
     enabled: { text: 'true' }, mascot: { text: mascot }, scale: { text: '1' },
     habitat: { text: 'true' }, reducedMotion: { text: 'false' },
   })
   const render = () => act(() => root.render(React.createElement(PetSettings, {
     t: key => key, usePetForm: selector => selector(state()),
     edit: (key, value) => { edits.push([key, value]) },
+    commit: (key, value) => { commits.push([key, value]); return Promise.resolve(true) },
     save() {}, discard() {}, hooks: {},
   })))
   render()
+  assert.equal([...dom.window.document.querySelectorAll('button')]
+    .some(button => button.textContent === 'settings.save'), false)
   assert.equal(dom.window.document.querySelectorAll('.dsh-prism-pets-settings__group').length, 5)
   assert.equal(dom.window.document.querySelectorAll('.dsh-prism-pets-settings__row.dsh-prism-pets-settings__group').length, 4)
   assert.equal(dom.window.document.querySelectorAll('.dsh-prism-pets-settings__roster.dsh-prism-pets-settings__group').length, 1)
@@ -62,16 +66,17 @@ test('roster cards add and remove four pets independently and preserve mini crab
   assert.equal(cards()[0].disabled, true)
   assert.equal(cards()[0].getAttribute('aria-pressed'), 'true')
   cards()[1].click()
-  assert.deepEqual(edits.at(-1), ['mascot', 'r:c1,k1'])
+  assert.deepEqual(commits.at(-1), ['mascot', 'r:c1,k1'])
+  assert.equal(edits.length, 0)
 
   mascot = 'r:c1,k1,d1,w1+m'
   render()
   assert.equal(dom.window.document.querySelectorAll('.dsh-prism-pets-settings__tag').length, 5)
   assert.equal(cards().every(card => card.getAttribute('aria-pressed') === 'true'), true)
   cards()[3].click()
-  assert.deepEqual(edits.at(-1), ['mascot', 'r:c1,k1,d1+m'])
+  assert.deepEqual(commits.at(-1), ['mascot', 'r:c1,k1,d1+m'])
   dom.window.document.querySelector('[role="switch"][aria-label="settings.mascots.minis"]').click()
-  assert.deepEqual(edits.at(-1), ['mascot', 'r:c1,k1,d1,w1'])
+  assert.deepEqual(commits.at(-1), ['mascot', 'r:c1,k1,d1,w1'])
 
   act(() => root.unmount())
   dom.window.close()

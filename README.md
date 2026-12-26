@@ -1,6 +1,10 @@
-# Prism Pets for DeepSeek Harness
+# 输入框桌宠
 
-在 DSH 当前会话的输入框顶部上沿显示 Obsidian Prism 像素桌宠。默认显示 Clawd 和随时间段轮换的 habitat 道具，保留像素动画、点击、拖拽以及输入和生成状态联动。
+在 DSH 当前会话输入框上沿显示 Obsidian Prism 像素桌宠，支持点击、拖拽和自由组合角色，可搭配随时间轮换的场景装饰。英文名称为 Composer Pets，包标识保持 `@local/dsh-prism-pets`。
+
+## 界面预览
+
+![输入框上沿的 Clawd、睡觉的鲸鱼和场景装饰](docs/assets/composer-pets-input.png)
 
 > Built upon [Obsidian Prism](https://github.com/RMvdesi/obsidian-prism) by [@RMvdesi](https://github.com/RMvdesi), licensed under [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html). Upstream component notices are preserved in NOTICE and THIRD_PARTY_NOTICES.md.
 
@@ -28,9 +32,15 @@ Host 使用非敏感设置对象：
 
 `mascot` 支持自由组合，例如 `r:c1,k1`（Clawd 与猫咪）、`r:d1,w1`（小龙与鲸鱼）或 `r:c1,k1,d1,w1+m`（四种角色与小螃蟹群）。每种角色最多一只，至少保留一只；旧 `quad`、`quad-minis`、`crab` 配置会自动迁移。
 
-浏览器通过共享配置 Store 保存并立即应用设置，同时写入 `localStorage` 的 `dsh-prism-pets:config:v2`。Mascot 和 Habitat 保存后重建当前实例，Scale 和 Reduced motion 就地更新；Habitat 关闭时不创建道具和灯光。
+浏览器通过共享配置 Store 保存并立即应用设置，同时写入 `localStorage` 的 `dsh-prism-pets:config:v2`。设置页已移除保存按钮，切换开关、选择宠物或调整缩放即直接保存并生效。Mascot 和 Habitat 更新后重建当前实例，Scale 和 Reduced motion 就地更新；Habitat 关闭时不创建道具和灯光。
 
 设置有两个直接入口：DSH 设置侧边栏的“输入框桌宠”，以及插件详情页的内联操作界面。两处使用同一份配置。插件卡片和设置导航统一使用 Clawd 像素螃蟹图标。
+
+## 0.2.9
+
+- 补齐中英文插件显示名称和简介；列表显示“输入框桌宠”或“Composer Pets”，内部包标识保持不变。
+- 移除设置页底部保存按钮；切换开关、选择宠物或调整缩放后直接保存并立即生效，只读或不可用状态保留提示。
+- 发布包：`local-dsh-prism-pets-0.2.9.tgz`。
 
 ## 0.2.8
 
