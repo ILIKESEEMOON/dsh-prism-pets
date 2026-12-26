@@ -50,7 +50,7 @@ test('host resolves volatile values for the initial browser global', () => {
     reducedMotion: true,
   });
   assert.deepEqual(registrations.section, { ns: 'prism-pets', order: 80 });
-  assert.equal(registrations.detail, '@local/dsh-prism-pets');
+  assert.equal(registrations.detail, 'dsh-prism-pets');
   assert.equal(registrations.entry[2], 'settings.section');
   assert.deepEqual(registrations.entry[3], { id: 'prism-pets' });
   assert.equal(registrations.slot[0], 'plugins.bundle.config');

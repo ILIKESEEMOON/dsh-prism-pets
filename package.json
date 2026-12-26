@@ -1,9 +1,9 @@
 {
-  "name": "@local/dsh-prism-pets",
+  "name": "dsh-prism-pets",
   "version": "0.2.9",
   "private": true,
   "type": "module",
-  "description": "Show Prism pixel pets along the top edge of the current session composer. Click, drag, and combine mascots, with optional animated habitat props.",
+  "description": "在当前会话输入框上沿显示 Prism 像素桌宠，支持点击、拖拽和自由组合角色，可搭配随时间轮换的场景装饰。",
   "icon": "./icon.png",
   "license": "GPL-3.0-only",
   "author": "ILIKESEEMOON",

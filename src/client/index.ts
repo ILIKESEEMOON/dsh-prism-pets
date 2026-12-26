@@ -39,7 +39,7 @@ export function apply(ctx: any): void {
     ctx.slots.inject(name, () => ctx.slots.register({
       name,
       id: key,
-      key: name === 'plugins.bundle.config' ? '@local/dsh-prism-pets' : key,
+      key: name === 'plugins.bundle.config' ? 'dsh-prism-pets' : key,
       ...(name === 'settings.section' ? { label: () => t('settings.enabled.title') } : {}),
       locale: NS,
       inject: () => form.inject(),

@@ -69,8 +69,8 @@ New screenshot:
 
 ## Plugin display metadata — 0.2.9
 
-- Plugin cards read localized `meta.title` and `meta.description` from the package's `locale/*.json` resources. The Chinese display name is `输入框桌宠` and the English name is `Composer Pets`; `@local/dsh-prism-pets` remains the package identifier.
-- The package description is the English fallback. `locale/zh.json` and `locale/en.json` provide the plugin list text; the existing in-plugin Chinese settings title remains unchanged.
+- Plugin cards read localized `meta.title` and `meta.description` from the package's `locale/*.json` resources. The Chinese and English display names are both `dsh-prism-pets`; the package name, module id, host row and settings key use the same name.
+- The package description provides Chinese fallback text. `locale/zh.json` and `locale/en.json` provide the plugin list text; the existing in-plugin Chinese settings title remains unchanged.
 - The user-provided screenshot below shows the observed input area. The image is a supplied interface reference; this pass checks metadata and package resources without claiming that the live plugin list was refreshed.
 
 ![Input area with the whale, Clawd, and a campfire](assets/composer-pets-input.png)

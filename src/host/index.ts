@@ -21,7 +21,7 @@ export function apply(ctx: any, config: unknown): void {
   ctx.inject(['ui'], () => {
     const section = ctx.ui.settings.section({ ns: 'prism-pets', order: 80 })
     section.entry(ctx, 'client.js', 'settings.section', { id: 'prism-pets' })
-    const detail = ctx.plugins.detail('@local/dsh-prism-pets')
+    const detail = ctx.plugins.detail('dsh-prism-pets')
     detail.slot('plugins.bundle.config', ctx, 'client.js', 'plugins.bundle.config')
   })
   ctx.on('webserver/index-inject', (table: Array<Record<string, unknown>>) => {

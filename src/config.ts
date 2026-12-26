@@ -1,6 +1,6 @@
 export const PRISM_PETS_CONFIG_GLOBAL = '__DSH_PRISM_PETS_CONFIG__'
 export const PRISM_PETS_SETTINGS_NS = 'prism-pets'
-export const PRISM_PETS_ROW_KEY = '@local/dsh-prism-pets#prism-pets'
+export const PRISM_PETS_ROW_KEY = 'dsh-prism-pets#prism-pets'
 
 export const MASCOT_PRESETS = [
   'r:c1',

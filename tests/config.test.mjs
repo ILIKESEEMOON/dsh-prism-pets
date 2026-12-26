@@ -4,7 +4,7 @@ import { DEFAULT_CONFIG, MASCOT_OPTIONS, PRISM_PETS_ROW_KEY, PRISM_PETS_SETTINGS
 
 test('settings namespace and plugin row key match the host contract', () => {
   assert.equal(PRISM_PETS_SETTINGS_NS, 'prism-pets');
-  assert.equal(PRISM_PETS_ROW_KEY, '@local/dsh-prism-pets#prism-pets');
+  assert.equal(PRISM_PETS_ROW_KEY, 'dsh-prism-pets#prism-pets');
 });
 
 test('empty configuration resolves to one Clawd at normal scale', () => {

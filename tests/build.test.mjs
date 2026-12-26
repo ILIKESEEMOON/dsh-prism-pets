@@ -24,7 +24,7 @@ test('client artifact registers a loadable DSH module', async () => {
   };
   const artifact = await readFile(new URL('../client.js', import.meta.url), 'utf8');
   vm.runInNewContext(artifact, sandbox);
-  assert.equal(definition.id, '@local/dsh-prism-pets');
+  assert.equal(definition.id, 'dsh-prism-pets');
   const plugin = definition.factory(request => {
     if (request === 'react' || request === 'react/jsx-runtime') return require(request);
     if (request === '@deepseek-ai/dsh-client-ui-primitives') {
@@ -52,14 +52,14 @@ test('client artifact registers a loadable DSH module', async () => {
     },
   });
   assert.equal(registrations.find(row => row.name === 'settings.section').options.id, 'prism-pets');
-  assert.equal(registrations.find(row => row.name === 'plugins.bundle.config').options.id, '@local/dsh-prism-pets#prism-pets');
-  assert.equal(registrations.find(row => row.name === 'plugins.bundle.config').options.key, '@local/dsh-prism-pets');
+  assert.equal(registrations.find(row => row.name === 'plugins.bundle.config').options.id, 'dsh-prism-pets#prism-pets');
+  assert.equal(registrations.find(row => row.name === 'plugins.bundle.config').options.key, 'dsh-prism-pets');
   assert.equal('view' in registrations.find(row => row.name === 'settings.section').options.inject(), false);
   assert.equal(registrations.find(row => row.name === 'settings.section.icon').options.id, 'prism-pets');
   assert.equal(registrations.find(row => row.name === 'settings.section').options.label(), 'settings.enabled.title');
   const css = await readFile(new URL('../client.css', import.meta.url), 'utf8');
-  assert.equal(style.dataset.plugin, '@local/dsh-prism-pets');
-  assert.equal(style.dataset.pluginCss, '@local/dsh-prism-pets/client.css');
+  assert.equal(style.dataset.plugin, 'dsh-prism-pets');
+  assert.equal(style.dataset.pluginCss, 'dsh-prism-pets/client.css');
   assert.equal(style.textContent, css);
   assert.match(css, /\.dsh-prism-pets__stage/);
   assert.match(css, /\.ag-v2-mascot-actor/);

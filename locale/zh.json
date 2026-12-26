@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "输入框桌宠",
+    "title": "dsh-prism-pets",
     "description": "在当前会话输入框上沿显示 Prism 像素桌宠，支持点击、拖拽和自由组合角色，可搭配随时间轮换的场景装饰。"
   }
 }

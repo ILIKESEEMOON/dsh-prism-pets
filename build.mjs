@@ -37,15 +37,15 @@ for (const output of result.outputFiles) {
   const source = output.text
   const wrapped = [
     'window.__ModuleLoader__.load({',
-    "  id: '@local/dsh-prism-pets',",
+    "  id: 'dsh-prism-pets',",
     '  factory(require) {',
     `    const __prismPetsCss = ${JSON.stringify(css)};`,
-    "    const __prismPetsCssId = '@local/dsh-prism-pets/client.css';",
+    "    const __prismPetsCssId = 'dsh-prism-pets/client.css';",
     "    if (typeof document !== 'undefined') {",
     "      let tag = document.querySelector('style[data-plugin-css=' + JSON.stringify(__prismPetsCssId) + ']');",
     "      if (!tag) {",
     "        tag = document.createElement('style');",
-    "        tag.dataset.plugin = '@local/dsh-prism-pets';",
+    "        tag.dataset.plugin = 'dsh-prism-pets';",
     '        tag.dataset.pluginCss = __prismPetsCssId;',
     '        document.head.appendChild(tag);',
     '      }',
