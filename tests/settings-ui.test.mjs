@@ -9,6 +9,7 @@ const output = buildSync({
     contents: `
       export { default as React, act } from 'react';
       export { createRoot } from 'react-dom/client';
+      export { Simulate } from 'react-dom/test-utils';
       export { renderToStaticMarkup } from 'react-dom/server.browser';
       export { PetSettings } from './src/client/PetSettings.tsx';
       export { ClawdIcon } from './src/client/ClawdIcon.tsx';
@@ -25,10 +26,10 @@ const output = buildSync({
     '@deepseek-ai/dsh-client-ui-primitives': path.resolve('tests/settings-primitives-shim.tsx'),
   },
 })
-const { PetSettings, ClawdIcon, React, createRoot, renderToStaticMarkup, act } = await import(`data:text/javascript;base64,${Buffer.from(output.outputFiles[0].text).toString('base64')}`)
+const { PetSettings, ClawdIcon, React, createRoot, renderToStaticMarkup, act, Simulate } = await import(`data:text/javascript;base64,${Buffer.from(output.outputFiles[0].text).toString('base64')}`)
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
-test('roster cards add and remove four pets independently and preserve mini crabs', () => {
+test('minimal console keeps only roster and display controls with independent immediate saves', () => {
   const dom = new JSDOM('<!doctype html><div id="root"></div>', { pretendToBeVisual: true })
   for (const key of ['window', 'document', 'HTMLElement', 'Element']) {
     Object.defineProperty(globalThis, key, { value: key === 'window' ? dom.window : key === 'document' ? dom.window.document : dom.window[key], configurable: true })
@@ -41,10 +42,13 @@ test('roster cards add and remove four pets independently and preserve mini crab
   const edits = []
   const commits = []
   let mascot = 'r:c1'
+  let scale = '1'
+  let enabled = 'true'
+  let habitat = 'true'
   const state = () => ({
     available: true, writable: true, saving: false,
-    enabled: { text: 'true' }, mascot: { text: mascot }, scale: { text: '1' },
-    habitat: { text: 'true' }, reducedMotion: { text: 'false' },
+    enabled: { text: enabled }, mascot: { text: mascot }, scale: { text: scale },
+    habitat: { text: habitat }, reducedMotion: { text: 'false' },
   })
   const render = () => act(() => root.render(React.createElement(PetSettings, {
     t: key => key, usePetForm: selector => selector(state()),
@@ -55,13 +59,14 @@ test('roster cards add and remove four pets independently and preserve mini crab
   render()
   assert.equal([...dom.window.document.querySelectorAll('button')]
     .some(button => button.textContent === 'settings.save'), false)
-  assert.equal(dom.window.document.querySelectorAll('.dsh-prism-pets-settings__group').length, 5)
-  assert.equal(dom.window.document.querySelectorAll('.dsh-prism-pets-settings__row.dsh-prism-pets-settings__group').length, 4)
-  assert.equal(dom.window.document.querySelectorAll('.dsh-prism-pets-settings__roster.dsh-prism-pets-settings__group').length, 1)
-  assert.equal(dom.window.document.querySelectorAll('.dsh-prism-pets-settings__mascot').length, 4)
-  assert.equal(dom.window.document.querySelectorAll('.dsh-prism-pets-settings__tag').length, 1)
+  assert.equal(Boolean(dom.window.document.querySelector('.dsh-prism-pets-settings__habitatPreview')), false)
+  assert.equal(Boolean(dom.window.document.querySelector('[aria-label="settings.enabled.title"]')), false)
+  assert.equal(dom.window.document.querySelectorAll('.dsh-prism-pets-settings__tag').length, 0)
+  assert.equal(dom.window.document.querySelectorAll('.dsh-prism-pets-settings__workspace').length, 1)
+  assert.equal(dom.window.document.querySelectorAll('.dsh-prism-pets-settings__preferences').length, 1)
+  assert.equal(dom.window.document.querySelectorAll('[role="switch"]').length, 2)
   const cards = () => [...dom.window.document.querySelectorAll('.dsh-prism-pets-settings__mascot')]
-  assert.equal(cards().length, 4)
+  assert.equal(cards().length, 5)
   assert.equal(dom.window.document.querySelectorAll('canvas').length, 5)
   assert.equal(cards()[0].disabled, true)
   assert.equal(cards()[0].getAttribute('aria-pressed'), 'true')
@@ -71,12 +76,20 @@ test('roster cards add and remove four pets independently and preserve mini crab
 
   mascot = 'r:c1,k1,d1,w1+m'
   render()
-  assert.equal(dom.window.document.querySelectorAll('.dsh-prism-pets-settings__tag').length, 5)
   assert.equal(cards().every(card => card.getAttribute('aria-pressed') === 'true'), true)
   cards()[3].click()
   assert.deepEqual(commits.at(-1), ['mascot', 'r:c1,k1,d1+m'])
-  dom.window.document.querySelector('[role="switch"][aria-label="settings.mascots.minis"]').click()
+  cards()[4].click()
   assert.deepEqual(commits.at(-1), ['mascot', 'r:c1,k1,d1,w1'])
+
+  const range = dom.window.document.querySelector('input[type="range"]')
+  range.value = '1.25'
+  act(() => { Simulate.change(range) })
+  assert.deepEqual(commits.at(-1), ['scale', '1.25'])
+  dom.window.document.querySelector('[role="switch"][aria-label="settings.habitat.title"]').click()
+  assert.deepEqual(commits.at(-1), ['habitat', 'false'])
+  dom.window.document.querySelector('[role="switch"][aria-label="settings.reducedMotion.title"]').click()
+  assert.deepEqual(commits.at(-1), ['reducedMotion', 'true'])
 
   act(() => root.unmount())
   dom.window.close()

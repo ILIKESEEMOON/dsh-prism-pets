@@ -3,9 +3,11 @@ export const NS = 'prismPets'
 export const zh = {
   'settings.enabled.title': '输入框桌宠',
   'settings.enabled.description': '在当前会话输入框中显示 Prism 像素桌宠。',
+  'settings.preferences.title': '显示与无障碍',
+  'settings.preferences.description': '调整桌宠大小、场景与动态效果。',
   'settings.mascot.title': '桌宠阵容',
-  'settings.mascot.description': '点击卡片自由添加或移除，至少保留一位登场角色。',
-  'settings.onStage': '登场角色',
+  'settings.mascot.description': '点击选择，至少保留一位主宠。',
+  'settings.mainPet': '主宠',
   'settings.addPet': '点击添加',
   'settings.removePet': '点击移除',
   'settings.petAdded': '已登场',
@@ -32,6 +34,9 @@ export const zh = {
   'settings.unavailable': '桌宠设置不可用。',
   'settings.readOnly': '此部署以只读方式保存设置。',
   'settings.saveFailed': '设置未保存，请重试。',
+  'settings.saveHint': '修改即时保存。',
+  'settings.saving': '正在保存…',
+  'settings.saved': '已保存。',
 } as const
 
 export type PrismPetsLocaleKey = keyof typeof zh
@@ -39,9 +44,11 @@ export type PrismPetsLocaleKey = keyof typeof zh
 export const en: Record<PrismPetsLocaleKey, string> = {
   'settings.enabled.title': 'Composer Pets',
   'settings.enabled.description': 'Show Prism pixel pets inside the current session composer.',
+  'settings.preferences.title': 'Display & accessibility',
+  'settings.preferences.description': 'Adjust pet size, scene decorations, and motion.',
   'settings.mascot.title': 'Pet roster',
-  'settings.mascot.description': 'Select cards to add or remove pets. Keep at least one on stage.',
-  'settings.onStage': 'On stage',
+  'settings.mascot.description': 'Click to select. Keep at least one main pet.',
+  'settings.mainPet': 'Main pet',
   'settings.addPet': 'Click to add',
   'settings.removePet': 'Click to remove',
   'settings.petAdded': 'On stage',
@@ -68,4 +75,7 @@ export const en: Record<PrismPetsLocaleKey, string> = {
   'settings.unavailable': 'Pet settings are unavailable.',
   'settings.readOnly': 'This deployment saves settings read-only.',
   'settings.saveFailed': 'Settings were not saved. Try again.',
+  'settings.saveHint': 'Changes save automatically.',
+  'settings.saving': 'Saving…',
+  'settings.saved': 'Saved.',
 }
