@@ -1,0 +1,151 @@
+.dsh-prism-pets-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 16px 24px 24px;
+  box-sizing: border-box;
+  color: var(--dsw-alias-label-primary, CanvasText);
+  --pet-panel-surface: var(--dsw-alias-bg-layer-1, Canvas);
+}
+
+.dsh-prism-pets-panel__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 336px);
+  margin: 4px auto 20px;
+  padding: 3px;
+  box-sizing: border-box;
+  gap: 2px;
+  flex: none;
+  border-radius: 13px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.dsh-prism-pets-panel__tab {
+  appearance: none;
+  background: none;
+  border: none;
+  min-height: 32px;
+  border-radius: 10px;
+  padding: 5px 2px;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: inherit;
+  cursor: pointer;
+  transition: background 180ms ease, box-shadow 180ms ease, transform 120ms ease;
+}
+
+.dsh-prism-pets-panel__tab:hover {
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.dsh-prism-pets-panel__tab:active {
+  transform: scale(0.96);
+}
+
+.dsh-prism-pets-panel__tab.is-active {
+  background: color-mix(in srgb, var(--pet-panel-surface) 83%, white);
+  box-shadow: 0 1px 3px #142c5021, 0 0 0 0.5px #142c5012;
+  font-weight: 650;
+}
+
+.dsh-prism-pets-panel__tab:focus-visible {
+  outline: 2px solid var(--dsw-focus-ring-color, #0071e3);
+  outline-offset: 1px;
+}
+
+.dsh-prism-pets-panel__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  animation: dsh-prism-pets-panel-enter 200ms ease-out;
+}
+
+.dsh-prism-pets-panel .dsh-prism-pets-settings__status,
+.dsh-prism-pets-tavern__host .prism-row-desc {
+  text-align: center;
+}
+
+.dsh-prism-pets-codex {
+  min-height: 0;
+}
+
+.dsh-prism-pets-codex__host {
+  min-height: 0;
+}
+
+.dsh-prism-pets-tavern {
+  min-height: 0;
+}
+
+.dsh-prism-pets-tavern__host {
+  min-height: 0;
+}
+
+.dsh-prism-pets-tavern__host .prism-tavern-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: clamp(480px, 85%, 105vh);
+  margin-inline: auto;
+}
+
+.dsh-prism-pets-tavern__host .prism-tavern-frame {
+  box-sizing: border-box;
+}
+
+.dsh-prism-pets-tavern__host .prism-tavern-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dsh-prism-pets-tavern__host .dock-btn-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dsh-prism-pets-tavern__host .dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px 10px;
+  border: 1px solid var(--hairline-strong, rgba(148, 163, 184, 0.26));
+  border-radius: 8px;
+  background: var(--recessed, rgba(148, 163, 184, 0.08));
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.dsh-prism-pets-tavern__host .dock-btn:hover {
+  transform: translateY(-1px);
+}
+
+.dsh-prism-pets-tavern__host .dock-btn.is-primary {
+  background: rgba(249, 115, 22, 0.16);
+  border-color: rgba(249, 115, 22, 0.6);
+}
+
+.dsh-prism-pets-tavern__host .prism-row-desc {
+  font-size: 12px;
+  color: var(--dsh-text-secondary, rgba(127, 127, 127, 0.9));
+}
+
+@keyframes dsh-prism-pets-panel-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsh-prism-pets-panel__tab { transition: none; }
+  .dsh-prism-pets-panel__body { animation: none; }
+}

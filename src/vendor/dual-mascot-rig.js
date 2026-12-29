@@ -242,6 +242,9 @@
   for (const id of ['cowboy', 'shades', 'wizard']) {
     const b = MINI_SPRITES[id];
     MINI_ANIM_FRAMES[id].walkB = { ox: b.ox, oy: b.oy, rows: [...b.rows.slice(0, -1), '..s#.#....#.#s..'] };
+    const rows = b.rows.slice(0, -1);
+    if (id !== 'shades') rows[rows.length - 3] = '..#oo######oo#..';
+    MINI_ANIM_FRAMES[id].sleep = { ox: b.ox, oy: b.oy + 1, rows };
   }
 
   ['stickUp', 'stickLT', 'stickRT'].forEach((k) => {
@@ -4330,6 +4333,7 @@
       const spr = frameKey && MINI_ANIM_FRAMES[id]?.[frameKey] ? MINI_ANIM_FRAMES[id][frameKey] : MINI_SPRITES[id];
       if (!spr) return 0;
       drawLayerSet(ctx, oxGrid, oyGrid, pxSize, PALETTES[id] || PALETTES.cowboy, [spr]);
+      if (frameKey === 'sleep') drawLayerSet(ctx, oxGrid, oyGrid, pxSize, PALETTES.clawd, [SYMS.z2]);
       return 1;
     },
   };

@@ -14,6 +14,7 @@ export interface PetFormState extends SettingsFormShell {
   scale: SettingsFieldState
   habitat: SettingsFieldState
   reducedMotion: SettingsFieldState
+  winter: SettingsFieldState
 }
 
 export interface PetSettingsInjected {
@@ -58,6 +59,11 @@ export class PetSettingsForm {
         format: value => value === true ? 'true' : 'false',
         parse: text => text === 'true' ? { kind: 'set', value: true } : text === 'false' ? { kind: 'set', value: false } : undefined,
       },
+      {
+        field: 'winter',
+        format: value => value === true ? 'true' : 'false',
+        parse: text => text === 'true' ? { kind: 'set', value: true } : text === 'false' ? { kind: 'set', value: false } : undefined,
+      },
     ]
     this.form = new SettingsFormModel(scope, this.specs)
     this.state = this.form.bind(() => ({
@@ -67,6 +73,7 @@ export class PetSettingsForm {
       scale: this.form.field('scale'),
       habitat: this.form.field('habitat'),
       reducedMotion: this.form.field('reducedMotion'),
+      winter: this.form.field('winter'),
     }))
   }
 
@@ -74,6 +81,12 @@ export class PetSettingsForm {
     const write = this.specs.find(spec => spec.field === field)?.parse(text)
     const snapshot = this.scope.getSnapshot()
     if (!write || snapshot.status !== 'ready' || !snapshot.writable) return false
+    if (field === 'mascot' && write.kind === 'set' && snapshot.value?.enabled === false) {
+      return this.scope.mutate([
+        { op: 'set', path: ['mascot'], value: write.value },
+        { op: 'set', path: ['enabled'], value: true },
+      ], snapshot.revision)
+    }
     return this.scope.mutate([
       write.kind === 'set'
         ? { op: 'set', path: [field], value: write.value }

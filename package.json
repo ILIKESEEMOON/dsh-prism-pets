@@ -1,9 +1,9 @@
 {
   "name": "dsh-prism-pets",
-  "version": "0.2.9",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "在当前会话输入框上沿显示 Prism 像素桌宠，支持点击、拖拽和自由组合角色，可搭配随时间轮换的场景装饰。",
+  "description": "在主侧边栏提供 Prism 桌宠面板：像素酒馆 3D 舞台、角色图鉴与羁绊等级、桌宠设置，并在输入框上沿实时显示可交互的像素桌宠，支持冬季装饰与场景道具。",
   "icon": "./icon.png",
   "license": "GPL-3.0-only",
   "author": "ILIKESEEMOON",
@@ -27,6 +27,7 @@
     "client.css",
     "cordis.patch.yml",
     "locale/*.json",
+    "screenshots.json",
     "docs",
     "icon.png",
     "src",
@@ -58,7 +59,7 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.2.2-rc.5 <0.4.0 || >=0.3.0-rc.5 <0.4.0"
+    "dsh": ">=0.2.2-rc.5 <0.4.0 || >=0.3.0-rc.5 <0.4.0 || ^0.4.0-rc.1"
   },
   "scripts": {
     "build": "node build.mjs",

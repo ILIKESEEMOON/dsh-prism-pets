@@ -2,11 +2,12 @@ import { useEffect, useRef } from 'react'
 import { mascotArt } from '../vendor/dual-mascot-rig.js'
 import type { MascotId } from '../config.ts'
 
-const kinds = {
-  c1: 'clawd',
-  k1: 'cat',
-  d1: 'dragon',
-  w1: 'whale',
+// Center the visible pixels, including tails and ears, on a 32 × 32 grid.
+const portraits = {
+  c1: ['clawd', 8, 11],
+  k1: ['cat', 7, 11],
+  d1: ['dragon', 7, 11],
+  w1: ['whale', 6, 10],
 } as const
 
 export function MascotPreview({ id }: { readonly id: MascotId }) {
@@ -18,11 +19,14 @@ export function MascotPreview({ id }: { readonly id: MascotId }) {
     if (!canvas || !context) return
     context.clearRect(0, 0, canvas.width, canvas.height)
     if (id === 'minis') {
-      mascotArt.drawMiniCrab(context, 'cowboy', 'idle', 8, 17, 3)
+      mascotArt.drawMiniCrab(context, 'wizard', 'idle', 16, 15, 2)
+      mascotArt.drawMiniCrab(context, 'cowboy', 'idle', 5, 27, 2)
+      mascotArt.drawMiniCrab(context, 'shades', 'idle', 27, 27, 2)
       return
     }
-    mascotArt.drawMainActor(context, kinds[id], 'idle', 0, 8, 17, 3, { noShadow: true })
+    const [kind, x, y] = portraits[id]
+    mascotArt.drawMainActor(context, kind, 'idle', 0, x, y, 3, { noShadow: true })
   }, [id])
 
-  return <canvas ref={ref} width="96" height="84" aria-hidden="true" />
+  return <canvas ref={ref} width="96" height="96" aria-hidden="true" />
 }

@@ -1,16 +1,26 @@
 import { createElement, useSyncExternalStore } from 'react'
-import { PRISM_PETS_ROW_KEY, PRISM_PETS_SETTINGS_NS } from '../config.ts'
+import { PRISM_PETS_ROW_KEY } from '../config.ts'
 import { PetStage, type PetStageProps } from './PetStage.tsx'
 import { PetSettings } from './PetSettings.tsx'
+import { PetPanel } from './PetPanel.tsx'
 import { PetSettingsForm } from './settings-form.ts'
 import { createPrismPetsConfigStore } from './config-store.ts'
 import { ClawdIcon } from './ClawdIcon.tsx'
 import { en, NS, zh } from './locales.ts'
+import '../vendor/mascot-winter-decor.js'
+import '../vendor/mascot-bond-core.js'
+import '../vendor/mascot-hop-transition.js'
+import '../vendor/mascot-bond-i18n.js'
+import '../vendor/mascot-codex-ui.js'
+import '../vendor/tavern-stage.ts'
 import '../vendor/prism-pet.css'
 import '../styles/prism-pets.css'
 import '../styles/pet-settings.css'
+import '../styles/pet-panel.css'
 
 export const inject = ['slots', 'locale']
+
+const PANEL_ID = 'prism-pets'
 
 export function apply(ctx: any): void {
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'prism-pets: locales')
@@ -28,21 +38,35 @@ export function apply(ctx: any): void {
 
   const form = new PetSettingsForm(store.scope)
   ctx.effect(() => () => { form.dispose() }, 'prism-pets: settings form')
-  ctx.slots.inject('settings.section.icon', () => ctx.slots.register({
-    name: 'settings.section.icon',
-    id: 'prism-pets',
-  }, ClawdIcon))
-  for (const [name, key] of [
-    ['settings.section', PRISM_PETS_SETTINGS_NS],
-    ['plugins.bundle.config', PRISM_PETS_ROW_KEY],
-  ] as const) {
-    ctx.slots.inject(name, () => ctx.slots.register({
-      name,
-      id: key,
-      key: name === 'plugins.bundle.config' ? 'dsh-prism-pets' : key,
-      ...(name === 'settings.section' ? { label: () => t('settings.enabled.title') } : {}),
-      locale: NS,
-      inject: () => form.inject(),
-    }, PetSettings))
-  }
+
+  // Main sidebar entry + main panel (three tabs: settings / codex / tavern).
+  const panelInjected = form.inject()
+  const petForm = panelInjected.hooks.petForm
+  const usePetForm = <T,>(selector: (state: any) => T): T =>
+    useSyncExternalStore(petForm.subscribe, () => selector(petForm.getSnapshot()))
+  const ReactivePanel = () => createElement(PetPanel, { ...panelInjected, t, usePetForm })
+  ctx.slots.inject('main', () => ctx.slots.register({
+    name: 'main',
+    key: PANEL_ID,
+    locale: NS,
+    inject: () => ({ t }),
+  }, ReactivePanel))
+  ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+    name: 'sidebar.panellist',
+    id: PANEL_ID,
+    order: 50,
+    label: () => t('panel.nav'),
+    locale: NS,
+  }, (owner: { size?: number } = {}) => createElement('span', {
+    style: { fontSize: `${owner.size ?? 16}px`, display: 'inline-flex' },
+  }, createElement(ClawdIcon))))
+
+  // Bundle detail page still inlines the settings form.
+  ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
+    name: 'plugins.bundle.config',
+    id: PRISM_PETS_ROW_KEY,
+    key: 'dsh-prism-pets',
+    locale: NS,
+    inject: () => form.inject(),
+  }, PetSettings))
 }

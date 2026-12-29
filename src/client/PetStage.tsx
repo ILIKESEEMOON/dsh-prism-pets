@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { mountDualMascotStage, type DualMascotMountOptions } from '../vendor/dual-mascot-rig.js'
 import type { PrismPetsConfig } from '../config.js'
-import { bindInput, mapSessionToStreaming } from './input-bridge.js'
+import { bindInput, mapSessionToCamp, mapSessionToError, mapSessionToStreaming, mapSessionToStreamTier } from './input-bridge.js'
 import { useComposerOffset } from './use-composer-offset.js'
 
 export interface SessionSnapshot {
@@ -21,9 +21,13 @@ export interface PetStageProps {
 export function PetStage({ config, useSession, mountStage = mountDualMascotStage }: PetStageProps) {
   const session = useSession(state => state)
   const streaming = mapSessionToStreaming(session)
+  const hasError = mapSessionToError(session)
+  const streamTier = mapSessionToStreamTier(session)
+  const camp = mapSessionToCamp(session)
   const [stage, setStage] = useState<HTMLDivElement | null>(null)
   const rigRef = useRef<ReturnType<typeof mountDualMascotStage> | null>(null)
   const offset = useComposerOffset(stage)
+  const winter = config.winter === true
 
   useEffect(() => {
     if (!config.enabled || !stage) return
@@ -32,6 +36,9 @@ export function PetStage({ config, useSession, mountStage = mountDualMascotStage
       habitat: config.habitat,
       reducedMotion: config.reducedMotion,
       streaming,
+      streamTier,
+      hasError,
+      winter,
     })
     rigRef.current = rig
     return () => {
@@ -43,9 +50,13 @@ export function PetStage({ config, useSession, mountStage = mountDualMascotStage
   useEffect(() => {
     rigRef.current?.setState({
       streaming,
+      streamTier,
+      hasError,
+      camp,
       reducedMotion: config.reducedMotion,
+      winter,
     })
-  }, [config.enabled, config.habitat, config.mascot, config.reducedMotion, streaming, stage])
+  }, [config.enabled, config.habitat, config.mascot, config.reducedMotion, streaming, streamTier, hasError, camp, winter, stage])
 
   useEffect(() => {
     if (!config.enabled || !stage) return

@@ -39,3 +39,27 @@ export function mapSessionToStreaming(snapshot: unknown): boolean {
   const state = snapshot as { running?: unknown, phase?: unknown }
   return state.running === true || ['running', 'stopping', 'restarting', 'scheduling'].includes(String(state.phase))
 }
+
+const ERROR_PHASES = new Set(['error', 'failed', 'crashed'])
+
+export function mapSessionToError(snapshot: unknown): boolean {
+  if (typeof snapshot !== 'object' || snapshot === null) return false
+  const state = snapshot as { phase?: unknown }
+  return ERROR_PHASES.has(String(state.phase))
+}
+
+const HIGH_TIER_PHASES = new Set(['running', 'compacting'])
+
+export function mapSessionToStreamTier(snapshot: unknown): number {
+  if (!mapSessionToStreaming(snapshot)) return 1
+  if (typeof snapshot !== 'object' || snapshot === null) return 2
+  const state = snapshot as { phase?: unknown }
+  return HIGH_TIER_PHASES.has(String(state.phase)) ? 3 : 2
+}
+
+export function mapSessionToCamp(snapshot: unknown): string | undefined {
+  if (typeof snapshot !== 'object' || snapshot === null) return undefined
+  const state = snapshot as { camp?: unknown, modelCamp?: unknown }
+  const camp = state.camp ?? state.modelCamp
+  return typeof camp === 'string' && camp.length > 0 ? camp : undefined
+}

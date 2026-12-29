@@ -9,6 +9,7 @@ export const Config = Schema.object({
   scale: Schema.number().min(0.75).max(1.25).default(DEFAULT_CONFIG.scale).volatile(),
   habitat: Schema.boolean().default(DEFAULT_CONFIG.habitat).volatile(),
   reducedMotion: Schema.boolean().default(DEFAULT_CONFIG.reducedMotion).volatile(),
+  winter: Schema.boolean().default(DEFAULT_CONFIG.winter ?? false).volatile(),
 })
 
 function currentValue(config: Record<string, any>, field: string): unknown {
@@ -19,8 +20,6 @@ function currentValue(config: Record<string, any>, field: string): unknown {
 export function apply(ctx: any, config: unknown): void {
   const source = config as Record<string, any>
   ctx.inject(['ui'], () => {
-    const section = ctx.ui.settings.section({ ns: 'prism-pets', order: 80 })
-    section.entry(ctx, 'client.js', 'settings.section', { id: 'prism-pets' })
     const detail = ctx.plugins.detail('dsh-prism-pets')
     detail.slot('plugins.bundle.config', ctx, 'client.js', 'plugins.bundle.config')
   })
@@ -34,6 +33,7 @@ export function apply(ctx: any, config: unknown): void {
         scale: currentValue(source, 'scale'),
         habitat: currentValue(source, 'habitat'),
         reducedMotion: currentValue(source, 'reducedMotion'),
+        winter: currentValue(source, 'winter'),
       }),
     })
   })

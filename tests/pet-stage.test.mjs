@@ -81,7 +81,7 @@ test('mounts once, follows streaming and reads only the local composer', () => {
   scene.render(config());
   assert.equal(scene.calls.mount.length, 1);
   assert.equal(scene.calls.mount[0].options.habitat, true);
-  assert.deepEqual(scene.calls.state.at(-1), { streaming: false, reducedMotion: false });
+  assert.deepEqual(scene.calls.state.at(-1), { streaming: false, streamTier: 1, hasError: false, camp: undefined, reducedMotion: false, winter: false });
   const editors = scene.dom.window.document.querySelectorAll('[contenteditable]');
   editors[1].textContent = 'other';
   editors[1].dispatchEvent(new scene.dom.window.Event('input', { bubbles: true }));
@@ -92,7 +92,7 @@ test('mounts once, follows streaming and reads only the local composer', () => {
   scene.setSession({ running: true, phase: 'running' });
   scene.render(config());
   assert.equal(scene.calls.mount.length, 1);
-  assert.deepEqual(scene.calls.state.at(-1), { streaming: true, reducedMotion: false });
+  assert.deepEqual(scene.calls.state.at(-1), { streaming: true, streamTier: 3, hasError: false, camp: undefined, reducedMotion: false, winter: false });
   act(() => scene.root.unmount());
   scene.dom.window.close();
 });
@@ -102,7 +102,7 @@ test('scale and reduced motion update without rebuilding the rig', () => {
   scene.render(config());
   scene.render(config({ scale: 1.25, reducedMotion: true }));
   assert.equal(scene.calls.mount.length, 1);
-  assert.deepEqual(scene.calls.state.at(-1), { streaming: false, reducedMotion: true });
+  assert.deepEqual(scene.calls.state.at(-1), { streaming: false, streamTier: 1, hasError: false, camp: undefined, reducedMotion: true, winter: false });
   assert.equal(scene.dom.window.document.querySelector('.dsh-prism-pets').style.getPropertyValue('--dsh-prism-pets-scale'), '1.25');
   act(() => scene.root.unmount());
   scene.dom.window.close();

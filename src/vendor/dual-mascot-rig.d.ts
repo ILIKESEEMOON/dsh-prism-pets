@@ -2,6 +2,10 @@ export interface DualMascotState {
   mascot?: string
   reducedMotion?: boolean
   streaming?: boolean
+  streamTier?: number
+  hasError?: boolean
+  camp?: string
+  winter?: boolean
 }
 
 export interface DualMascotRig {

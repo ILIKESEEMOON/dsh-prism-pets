@@ -29,6 +29,7 @@ export interface PrismPetsConfig {
   scale: number
   habitat: boolean
   reducedMotion: boolean
+  winter?: boolean
 }
 
 export function mascotIdsFromSpec(value: unknown): MascotId[] {
@@ -60,6 +61,7 @@ export const DEFAULT_CONFIG: PrismPetsConfig = {
   scale: 1,
   habitat: true,
   reducedMotion: false,
+  winter: false,
 }
 
 export function resolveConfig(value: unknown): PrismPetsConfig {
@@ -72,5 +74,6 @@ export function resolveConfig(value: unknown): PrismPetsConfig {
     scale: typeof input.scale === 'number' && input.scale >= 0.75 && input.scale <= 1.25 ? input.scale : DEFAULT_CONFIG.scale,
     habitat: typeof input.habitat === 'boolean' ? input.habitat : DEFAULT_CONFIG.habitat,
     reducedMotion: typeof input.reducedMotion === 'boolean' ? input.reducedMotion : DEFAULT_CONFIG.reducedMotion,
+    winter: typeof input.winter === 'boolean' ? input.winter : DEFAULT_CONFIG.winter,
   }
 }

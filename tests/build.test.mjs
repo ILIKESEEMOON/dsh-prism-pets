@@ -36,27 +36,42 @@ test('client artifact registers a loadable DSH module', async () => {
   });
   assert.deepEqual(Array.from(plugin.inject), ['slots', 'locale']);
   assert.equal(typeof plugin.apply, 'function');
-  assert.match(artifact, /settings\.section/);
+  assert.doesNotMatch(artifact, /settings\.section/);
+  assert.match(artifact, /sidebar\.panellist/);
   assert.match(artifact, /fill:"currentColor"/);
   assert.match(artifact, /fillRule:"evenodd"/);
   assert.match(artifact, /M4 5h1v2H4zM11 5h1v2H11z/);
   assert.match(artifact, /plugins\.bundle\.config/);
   assert.doesNotMatch(artifact, /plugins\.row\.config/);
   const registrations = [];
+  const pending = new Map();
+  const declared = new Set();
   plugin.apply({
     effect(callback) { callback(); },
     locale: { register() {}, bind() { return (key) => key; } },
     slots: {
-      inject(name, callback) { registrations.push(callback()); },
-      register(options, component) { return { name: options.name, options, component }; },
+      inject(name, callback) { pending.set(name, callback); },
+      register(options, component) {
+        assert.ok(declared.has(options.name), `slot ${options.name} is not declared`);
+        const row = { name: options.name, options, component };
+        registrations.push(row);
+        return () => {};
+      },
     },
   });
-  assert.equal(registrations.find(row => row.name === 'settings.section').options.id, 'prism-pets');
+  assert.equal(registrations.length, 0);
+  for (const name of ['sidebar.panellist', 'main', 'plugins.bundle.config', 'conversation.input.overlay']) {
+    declared.add(name);
+    pending.get(name)?.();
+  }
+  assert.equal(registrations.find(row => row.name === 'main').options.key, 'prism-pets');
+  const sidebarRow = registrations.find(row => row.name === 'sidebar.panellist');
+  assert.equal(sidebarRow.options.id, 'prism-pets');
+  assert.equal(sidebarRow.options.label(), 'panel.nav');
   assert.equal(registrations.find(row => row.name === 'plugins.bundle.config').options.id, 'dsh-prism-pets#prism-pets');
   assert.equal(registrations.find(row => row.name === 'plugins.bundle.config').options.key, 'dsh-prism-pets');
-  assert.equal('view' in registrations.find(row => row.name === 'settings.section').options.inject(), false);
-  assert.equal(registrations.find(row => row.name === 'settings.section.icon').options.id, 'prism-pets');
-  assert.equal(registrations.find(row => row.name === 'settings.section').options.label(), 'settings.enabled.title');
+  assert.equal(registrations.find(row => row.name === 'conversation.input.overlay').options.id, 'prism-pets');
+  assert.ok(registrations.every(row => row.name !== 'settings.section'));
   const css = await readFile(new URL('../client.css', import.meta.url), 'utf8');
   assert.equal(style.dataset.plugin, 'dsh-prism-pets');
   assert.equal(style.dataset.pluginCss, 'dsh-prism-pets/client.css');

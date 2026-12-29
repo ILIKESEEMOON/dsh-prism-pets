@@ -14,6 +14,7 @@ test('empty configuration resolves to one Clawd at normal scale', () => {
     scale: 1,
     habitat: true,
     reducedMotion: false,
+    winter: false,
   });
   assert.equal(DEFAULT_CONFIG.mascot, 'r:c1');
   assert.equal(DEFAULT_CONFIG.habitat, true);
@@ -26,6 +27,7 @@ test('valid preferences and every advertised roster are preserved', () => {
     scale: 1.25,
     habitat: false,
     reducedMotion: true,
+    winter: false,
   });
   for (const option of MASCOT_OPTIONS) assert.equal(resolveConfig({ mascot: option.legacy }).mascot.length > 0, true);
 });

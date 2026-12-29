@@ -1,4 +1,5 @@
 import { createElement, type ReactNode } from 'react'
+export { SettingsFormModel } from '../node_modules/@deepseek-ai/dsh-client-ui-primitives/src/client/settings-form/form-model.ts'
 
 export function SettingsForm({ children, labels, onSave }: {
   readonly children: ReactNode
